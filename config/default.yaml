@@ -1,0 +1,37 @@
+# Default configuration for vptoolkit
+
+project:
+  name: "Vulnerability Prioritization Toolkit"
+  version: "0.1.0"
+
+data_sources:
+  nvd:
+    api_base: "https://services.nvd.nist.gov/rest/json/cves/2.0"
+    rate_limit_delay: 6  # seconds between requests
+    
+  epss:
+    api_base: "https://api.first.org/data/v1/epss"
+    csv_archive: "https://epss.cyentia.com/epss_scores-{date}.csv.gz"
+    
+  kev:
+    url: "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+
+alignment:
+  epss_tolerance_days: 7  # Allow EPSS score within 7 days of eval_date
+  default_window_days: 30  # Default look-ahead window for exploitation
+
+evaluation:
+  budget_percentiles: [5, 10, 15, 20]  # Remediation budget levels
+  early_stage_threshold_days: 30  # Early-stage definition
+  bootstrap_iterations: 1000  # For confidence intervals
+  
+walk_forward:
+  training_window_months: 12
+  evaluation_window_months: 1
+  param_grid:
+    alpha_early: [1.0, 1.5, 2.0, 2.5, 3.0, 5.0]
+
+visualization:
+  style: "seaborn-v0_8-darkgrid"
+  figure_dpi: 300
+  save_format: "pdf"
